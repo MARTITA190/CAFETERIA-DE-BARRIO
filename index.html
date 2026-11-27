@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cafetería del Barrio · Tortitas y reservas</title>
+<style>
+:root{--bg:#FFF4DC;--card:#FFFFFF;--ink:#2B1B17;--mute:#7A5F55;--line:#F1D9B5;--coral:#F2545B;--sun:#FFC93C;--teal:#17A89B;--onc:#FFFFFF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E1715;--card:#2A2020;--ink:#FFF1E0;--mute:#CDB3A5;--line:#4A3836;--coral:#FF7076;--sun:#FFD25E;--teal:#2CC9BA}}
+:root[data-theme="dark"]{--bg:#1E1715;--card:#2A2020;--ink:#FFF1E0;--mute:#CDB3A5;--line:#4A3836;--coral:#FF7076;--sun:#FFD25E;--teal:#2CC9BA}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS","Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header.hero{background:var(--coral);color:#fff;padding:44px 0 56px;border-radius:0 0 36px 36px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--sun);opacity:.9}
+header.hero::before{content:"";position:absolute;left:-40px;bottom:-70px;width:160px;height:160px;border-radius:50%;background:var(--teal);opacity:.85}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);margin:0 0 6px;line-height:1.1}
+.hero p{margin:0 0 18px;font-size:1.1rem;max-width:34ch}
+.btn{display:inline-block;background:var(--sun);color:#2B1B17;border:0;padding:13px 24px;border-radius:999px;font:700 1rem inherit;font-family:inherit;cursor:pointer;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:-30px auto 8px;position:relative;z-index:2}
+.pill{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px}
+.pill b{display:block;color:var(--coral);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+.pill span{font-size:1.15rem;font-weight:700}
+h2{font-size:1.7rem;margin:38px 0 6px}
+h2 small{display:block;font-size:.95rem;font-weight:400;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
+.sec{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px 20px}
+.sec h3{margin:0 0 10px;padding:4px 14px;border-radius:999px;display:inline-block;color:#fff;font-size:1rem}
+.sec.c1 h3{background:var(--coral)}.sec.c2 h3{background:var(--teal)}.sec.c3 h3{background:#E39A00}
+.sec.star{border-color:var(--coral);border-width:3px}
+ul.m{list-style:none;margin:0;padding:0}
+ul.m li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line)}
+ul.m li:last-child{border:0}
+ul.m .n{flex:1}ul.m .n em{display:block;font-style:normal;color:var(--mute);font-size:.85rem}
+ul.m .p{font-weight:800;color:var(--coral);white-space:nowrap}
+.tag{background:var(--sun);color:#2B1B17;font-size:.7rem;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:6px}
+form{background:var(--card);border:3px solid var(--teal);border-radius:28px;padding:22px;margin-top:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:4px}
+input,select{width:100%;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus{outline:3px solid var(--sun);border-color:var(--teal)}
+.msg{margin-top:14px;padding:12px 16px;border-radius:16px;font-weight:700;display:none}
+.msg.ok{display:block;background:var(--teal);color:#fff}.msg.err{display:block;background:var(--coral);color:#fff}
+.note{color:var(--mute);font-size:.85rem;margin-top:10px}
+.meter{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:var(--teal);width:100%;transition:width .3s}
+footer{margin:44px 0 24px;text-align:center;color:var(--mute);font-size:.85rem}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1 id="nombre">Cafetería del Barrio</h1>
+<p>Tortitas dulces y saladas hechas al momento. ¡Reserva tu mesa!</p>
+<a class="btn" href="#reservar">Reservar mesa</a>
+</div></header>
+
+<main class="wrap">
+<div class="info">
+<div class="pill"><b>Horario</b><span id="hor"></span></div>
+<div class="pill"><b>Días</b><span>Martes a sábado</span></div>
+<div class="pill"><b>Capacidad</b><span id="cap"></span></div>
+<div class="pill"><b>Especialidad</b><span>Tortitas dulces y saladas</span></div>
+</div>
+
+<h2 id="carta">Nuestra carta<small>Precios con IVA incluido</small></h2>
+<div class="grid" id="menu"></div>
+
+<h2 id="reservar">Reserva tu mesa<small>Elige día y hora; la estancia dura 1 hora.</small></h2>
+<form id="f" novalidate>
+<div class="row">
+<div><label for="fecha">Día</label><input type="date" id="fecha" required></div>
+<div><label for="hora">Hora</label><select id="hora" required></select></div>
+<div><label for="pers">Personas</label><select id="pers"></select></div>
+</div>
+<div class="meter" aria-hidden="true"><i id="bar"></i></div>
+<div class="note" id="disp">Elige un día para ver la disponibilidad.</div>
+<div class="row" style="margin-top:14px">
+<div><label for="nom">Nombre</label><input id="nom" autocomplete="name" maxlength="40" required></div>
+<div><label for="tel">Teléfono</label><input id="tel" type="tel" autocomplete="tel" maxlength="20" required></div>
+</div>
+<p style="margin:18px 0 0"><button class="btn" id="go" type="submit">Confirmar reserva</button></p>
+<div class="msg" id="msg" role="status"></div>
+<div class="note">Cada mesa admite hasta <span id="pm"></span> personas; los grupos mayores ocupan varias mesas.</div>
+</form>
+
+<footer>Cerrado domingos y lunes · Precios, capacidad y horario fijados por la cafetería.</footer>
+</main>
+
+<script>
+// ===== CONFIGURACIÓN FIJA DE LA CAFETERÍA (editar aquí) =====
+const C={nombre:"Cafetería del Barrio",mesas:20,porMesa:4,maxPers:12,
+ abre:7*60,cierra:17*60,estancia:60,paso:30,dias:[2,3,4,5,6]};
+const MENU=[
+ {t:"Desayunos",c:"c2",i:[["Café solo o con leche","",1.5],["Tostada con tomate y aceite","",2.5],["Tostada con jamón y queso","",3.9],["Zumo de naranja natural","",2.8],["Desayuno completo","café, zumo y tostada",6.5]]},
+ {t:"Tortitas dulces",c:"c1",star:1,i:[["Clásica con sirope","",5.5,1],["Frutos rojos y nata","",6.9,1],["Plátano y chocolate","",6.5,1],["Dulce de leche y nueces","",7.2,1]]},
+ {t:"Tortitas saladas",c:"c1",star:1,i:[["Jamón y queso","",6.9,1],["Huevo y bacon","",7.5,1],["Aguacate y salmón","",8.9,1],["Pollo, espinacas y queso crema","",8.5,1]]},
+ {t:"Almuerzos",c:"c3",i:[["Bocadillo del día","",5.5],["Ensalada de la casa","",7.5],["Plato combinado","",9.5],["Menú del día","primero, segundo, postre y bebida",12.9]]},
+ {t:"Bebidas y postres",c:"c3",i:[["Refresco o agua","",2],["Caña de cerveza","",2.3],["Infusión","",1.8],["Tarta casera","",4.2]]}
+];
+const eur=n=>n.toFixed(2).replace(".",",")+" €";
+const hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const $=id=>document.getElementById(id);
+document.title=C.nombre+" · Tortitas y reservas";$("nombre").textContent=C.nombre;
+$("hor").textContent=hm(C.abre)+" – "+hm(C.cierra);
+$("cap").textContent=C.mesas+" mesas";$("pm").textContent=C.porMesa;
+$("menu").innerHTML=MENU.map(s=>`<section class="sec ${s.c}${s.star?" star":""}"><h3>${s.t}</h3><ul class="m">${s.i.map(x=>`<li><span class="n">${x[0]}${x[3]?'<span class="tag">Especialidad</span>':""}${x[1]?`<em>${x[1]}</em>`:""}</span><span class="p">${eur(x[2])}</span></li>`).join("")}</ul></section>`).join("");
+const ps=$("pers");for(let i=1;i<=C.maxPers;i++)ps.add(new Option(i+(i===1?" persona":" personas"),i));
+ps.value=2;
+
+let reservas=[],col=null,modo="cargando";
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const hoy=new Date();$("fecha").min=iso(hoy);
+const diaOk=f=>{if(!f)return false;const[y,m,d]=f.split("-").map(Number);return C.dias.includes(new Date(y,m-1,d).getDay())};
+const mesasDe=p=>Math.ceil(p/C.porMesa);
+function libres(f,t){let o=0;for(const r of reservas)if(r.fecha===f&&(r.min===t||r.min===t-C.paso))o+=r.mesas;return C.mesas-o}
+function pintar(){
+ const f=$("fecha").value,sel=$("hora"),prev=sel.value,need=mesasDe(+ps.value);
+ sel.innerHTML="";const d=$("disp"),bar=$("bar");
+ if(!f){d.textContent="Elige un día para ver la disponibilidad.";bar.style.width="100%";return}
+ if(!diaOk(f)){d.textContent="Estamos cerrados ese día. Abrimos de martes a sábado.";bar.style.width="0";return}
+ const ahora=f===iso(new Date())?new Date().getHours()*60+new Date().getMinutes():-1;let n=0;
+ for(let t=C.abre;t+C.estancia<=C.cierra;t+=C.paso){
+  const l=libres(f,t),ok=l>=need&&t>ahora;
+  const o=new Option(hm(t)+(ok?" · "+l+" mesas libres":t<=ahora?" · pasada":" · completo"),t);o.disabled=!ok;sel.add(o);if(ok)n++}
+ if(prev&&sel.querySelector(`[value="${prev}"]:not(:disabled)`))sel.value=prev;
+ else{const p=[...sel.options].find(o=>!o.disabled);if(p)sel.value=p.value}
+ const t=+sel.value,l=isNaN(t)?0:libres(f,t);
+ bar.style.width=(l/C.mesas*100)+"%";
+ d.textContent=n?`A las ${hm(t)} quedan ${l} de ${C.mesas} mesas libres.`:"No quedan huecos para ese día con ese número de personas.";
+}
+["fecha","pers"].forEach(i=>$(i).addEventListener("input",pintar));$("hora").addEventListener("change",pintar);
+
+function aviso(t,k){const m=$("msg");m.textContent=t;m.className="msg "+k}
+$("f").addEventListener("submit",async e=>{
+ e.preventDefault();aviso("","");
+ const f=$("fecha").value,t=+$("hora").value,nom=$("nom").value.trim(),tel=$("tel").value.trim(),p=+ps.value;
+ if(!diaOk(f))return aviso("Elige un día de martes a sábado.","err");
+ if(isNaN(t))return aviso("Elige una hora disponible.","err");
+ if(nom.length<2||tel.replace(/\D/g,"").length<9)return aviso("Escribe tu nombre y un teléfono válido.","err");
+ if(libres(f,t)<mesasDe(p))return aviso("Esa hora se acaba de completar. Prueba con otra.","err");
+ const r={fecha:f,min:t,personas:p,mesas:mesasDe(p),nombre:nom,telefono:tel,creado:Date.now()};
+ $("go").disabled=true;
+ try{
+  if(col)await col.add(r);else{reservas.push(r)}
+  if(!col)pintar();
+  aviso(`¡Reserva confirmada, ${nom}! ${f.split("-").reverse().join("/")} a las ${hm(t)} para ${p} ${p===1?"persona":"personas"}.`,"ok");
+  $("nom").value="";$("tel").value="";
+ }catch(err){aviso("No se pudo guardar la reserva. Inténtalo de nuevo o llámanos.","err")}
+ $("go").disabled=false;pintar();
+});
+
+(async()=>{
+ try{
+  const db=window.claude&&await claude.use("db");
+  if(!db){modo="local";return}
+  col=db.collection("reservas");
+  col.onSnapshot(s=>{reservas=s.docs.map(d=>d.data()).filter(Boolean);pintar()},()=>{col=null;modo="local"});
+ }catch(e){col=null;modo="local"}
+})();
+pintar();
+</script>
+</body>
+</html>
